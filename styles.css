@@ -1,0 +1,783 @@
+/* =============================================
+   Repositorio Digital Educativo - EPO Núm. 05
+   styles.css - Hoja de estilos unificada
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+/* ---- Variables de color institucional ---- */
+:root {
+  --azul-oscuro:    #003366;
+  --azul-profundo:  #002244;
+  --azul-medio:     #004a99;
+  --dorado:         #ffd700;
+  --dorado-hover:   #e6c000;
+  --gris-fondo:     #f0f2f6;
+  --gris-borde:     #dde3ec;
+  --blanco:         #ffffff;
+  --texto-oscuro:   #1a2740;
+  --texto-gris:     #4a5568;
+  --verde:          #1a7f3c;
+  --verde-hover:    #156030;
+  --sombra:         0 4px 20px rgba(0,51,102,0.10);
+  --sombra-hover:   0 8px 32px rgba(0,51,102,0.18);
+  --radius:         12px;
+  --transition:     0.25s ease;
+}
+
+/* ---- Reset y base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  background: var(--gris-fondo);
+  color: var(--texto-oscuro);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* =============================================
+   ENCABEZADO INSTITUCIONAL
+   ============================================= */
+.site-header {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 3px solid var(--dorado);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-logo {
+  width: 58px;
+  height: 58px;
+  background: var(--dorado);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--azul-profundo);
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.header-school-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.header-location {
+  font-size: 0.85rem;
+  opacity: 0.78;
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.header-repo-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dorado);
+}
+
+.header-project {
+  font-size: 0.82rem;
+  opacity: 0.75;
+  margin-top: 2px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   MENÚ DE NAVEGACIÓN
+   ============================================= */
+.site-nav {
+  background: var(--azul-profundo);
+  border-bottom: 1px solid rgba(255,215,0,0.18);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0 30px;
+  gap: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 14px 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.88);
+  transition: color var(--transition), background var(--transition);
+  border-bottom: 3px solid transparent;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  color: var(--dorado);
+  border-bottom-color: var(--dorado);
+  background: rgba(255,215,0,0.07);
+}
+
+/* =============================================
+   CONTENIDO PRINCIPAL
+   ============================================= */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* ---- Títulos de sección ---- */
+.page-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  color: var(--azul-oscuro);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.page-subtitle {
+  font-size: 1.05rem;
+  color: var(--texto-gris);
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+}
+
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  color: var(--azul-oscuro);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--dorado);
+  display: inline-block;
+}
+
+/* =============================================
+   TARJETAS (CARDS)
+   ============================================= */
+.card {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  box-shadow: var(--sombra);
+  padding: 28px 28px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-hover);
+  transform: translateY(-3px);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--azul-oscuro);
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 0.96rem;
+  color: var(--texto-gris);
+  line-height: 1.75;
+}
+
+.card-list {
+  padding-left: 4px;
+}
+
+.card-list li {
+  font-size: 0.96rem;
+  color: var(--texto-gris);
+  line-height: 1.75;
+  padding: 4px 0;
+  padding-left: 18px;
+  position: relative;
+}
+
+.card-list li::before {
+  content: '▸';
+  color: var(--dorado);
+  position: absolute;
+  left: 0;
+  font-size: 0.8rem;
+  top: 6px;
+}
+
+/* ---- Grid de tarjetas 3 columnas ---- */
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.cards-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+/* ---- Tarjetas apiladas (vertical) ---- */
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* =============================================
+   BANNER DE BIENVENIDA (index)
+   ============================================= */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--azul-oscuro) 60%, var(--azul-medio) 100%);
+  color: var(--blanco);
+  border-radius: var(--radius);
+  padding: 50px 40px;
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,215,0,0.03) 40px,
+    rgba(255,215,0,0.03) 80px
+  );
+}
+
+.welcome-banner h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--dorado);
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.welcome-banner p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0.92;
+  position: relative;
+}
+
+/* =============================================
+   ACCESO RÁPIDO (index)
+   ============================================= */
+.quick-access {
+  margin-bottom: 10px;
+}
+
+.quick-access-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--azul-oscuro);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.quick-btn {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  border: none;
+  border-radius: var(--radius);
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  box-shadow: var(--sombra);
+}
+
+.quick-btn:hover {
+  background: var(--azul-medio);
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+  color: var(--dorado);
+}
+
+.quick-btn .btn-icon {
+  font-size: 2.6rem;
+}
+
+.quick-btn .btn-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   PÁGINAS TEMÁTICAS (matematicas, lectura, lengua)
+   ============================================= */
+.area-header {
+  background: linear-gradient(120deg, var(--azul-oscuro), var(--azul-medio));
+  color: var(--blanco);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  margin-bottom: 32px;
+  border-left: 5px solid var(--dorado);
+}
+
+.area-header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+}
+
+.area-header p {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+  max-width: 720px;
+}
+
+/* ---- Tarjeta de tema individual ---- */
+.topic-card {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  margin-bottom: 28px;
+  transition: box-shadow var(--transition);
+}
+
+.topic-card:hover {
+  box-shadow: var(--sombra-hover);
+}
+
+.topic-card-header {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  padding: 16px 24px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.12rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topic-card-header .topic-num {
+  background: var(--dorado);
+  color: var(--azul-profundo);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.topic-card-body {
+  padding: 24px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.topic-explanation {
+  font-size: 0.96rem;
+  color: var(--texto-gris);
+  line-height: 1.8;
+}
+
+.topic-explanation strong {
+  color: var(--azul-oscuro);
+}
+
+.topic-media { display: flex; flex-direction: column; gap: 14px; }
+
+/* ── Contenedor responsivo para iframe de Google Drive ── */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* relación 16:9 */
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* Mantener compatibilidad por si hay algún <video> directo */
+.topic-media video {
+  width: 100%;
+  border-radius: 8px;
+  background: #000;
+  display: block;
+}
+
+.media-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =============================================
+   BOTONES
+   ============================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  border: none;
+  text-decoration: none;
+}
+
+.btn-green {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.btn-green:hover {
+  background: var(--verde-hover);
+  transform: translateY(-1px);
+  color: var(--blanco);
+}
+
+.btn-blue {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+.btn-blue:hover {
+  background: var(--azul-medio);
+  transform: translateY(-1px);
+  color: var(--blanco);
+}
+
+.btn-fb {
+  background: #1877f2;
+  color: var(--blanco);
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background var(--transition);
+}
+
+.btn-fb:hover { background: #1460c0; color: var(--blanco); }
+
+/* =============================================
+   PÁGINA PAEC
+   ============================================= */
+.paec-intro {
+  background: linear-gradient(120deg, var(--azul-oscuro), #005099);
+  color: var(--blanco);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  margin-bottom: 32px;
+  border-left: 5px solid var(--dorado);
+}
+
+.paec-intro h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.85rem;
+  margin-bottom: 10px;
+}
+
+.paec-intro p {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* =============================================
+   PÁGINA CONTACTO
+   ============================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.contact-form-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--gris-borde);
+  border-radius: 8px;
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  font-size: 0.97rem;
+  color: var(--texto-oscuro);
+  background: var(--gris-fondo);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--azul-oscuro);
+  box-shadow: 0 0 0 3px rgba(0,51,102,0.12);
+  background: var(--blanco);
+}
+
+.form-group textarea { resize: vertical; min-height: 130px; }
+
+.form-submit { text-align: center; margin-top: 8px; }
+
+.btn-submit {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  padding: 14px 40px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-submit:hover {
+  background: var(--azul-medio);
+  transform: translateY(-2px);
+}
+
+.map-container {
+  width: 100%;
+  height: 180px;
+  background: #cdd8e8;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  color: var(--azul-oscuro);
+  font-weight: 600;
+  border: 2px dashed var(--azul-oscuro);
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--texto-gris);
+}
+
+.contact-info-item .ci-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* =============================================
+   PIE DE PÁGINA
+   ============================================= */
+.site-footer {
+  background: var(--azul-profundo);
+  color: rgba(255,255,255,0.82);
+  padding: 30px 40px;
+  margin-top: auto;
+  border-top: 3px solid var(--dorado);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-info p {
+  font-size: 0.87rem;
+  line-height: 1.8;
+}
+
+.footer-info strong {
+  color: var(--dorado);
+}
+
+.footer-social a {
+  color: var(--dorado);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255,215,0,0.35);
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background var(--transition);
+}
+
+.footer-social a:hover {
+  background: rgba(255,215,0,0.1);
+}
+
+.footer-copy {
+  width: 100%;
+  text-align: center;
+  font-size: 0.82rem;
+  opacity: 0.58;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 16px;
+}
+
+/* =============================================
+   MEDIA QUERIES - RESPONSIVE
+   ============================================= */
+
+/* Tablets (≤ 900px) */
+@media (max-width: 900px) {
+  .cards-grid-3,
+  .quick-access-grid,
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topic-card-body {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header { padding: 14px 20px; }
+  .nav-list { padding: 0 10px; }
+  .nav-list a { padding: 12px 12px; font-size: 0.72rem; }
+  main { padding: 28px 16px; }
+}
+
+/* Móviles (≤ 600px) */
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px 16px;
+    gap: 10px;
+  }
+
+  .header-right { text-align: center; }
+
+  .header-left { flex-direction: column; gap: 8px; }
+
+  .nav-list {
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  .nav-list a { padding: 10px 8px; font-size: 0.68rem; }
+
+  .cards-grid-3,
+  .cards-grid-2,
+  .quick-access-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-banner h1 { font-size: 2rem; }
+  .welcome-banner p { font-size: 0.95rem; }
+  .page-title { font-size: 1.6rem; }
+
+  .footer-inner { flex-direction: column; text-align: center; }
+
+  main { padding: 20px 12px; }
+
+  .topic-card-body { padding: 16px; }
+}
